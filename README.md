@@ -242,7 +242,7 @@ cover the rest of the reproduction.
 | `replay.py` | regenerates Table 8 with NumPy, compares every cell, writes `compare.csv`; exits non-zero on any mismatch |
 | `checks.py` | format, ranges, repeated value, MSE vs Pearson agreement, Table 7 integer search |
 | `compare.csv` | one row per country: for each column, published, generated (exact draw) and diff (published − generated) |
-| `screen/` | `inputs/` (Table 2 and Table 7 values as CSV), `out/` (`rngdetect screen` results, including the supplementary workbook), `screen_log.txt` |
+| `screen/` | `inputs/` (Table 2 and Table 7 values as CSV), `out/` (`rngdetect screen` results, including the supplementary workbook) |
 | `requirements.txt` | numpy |
 | `sources/` | the supplementary workbook and PMC metadata from the PMC Open Access bucket; not committed |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), and the `compare.csv` they write |
