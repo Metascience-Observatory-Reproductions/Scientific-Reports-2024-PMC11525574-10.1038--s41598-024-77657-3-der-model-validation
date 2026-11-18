@@ -61,14 +61,23 @@ no "seed", "synthetic" or "hypothetical".
 ```python
 import numpy as np
 
+countries = ["China", "Japan", "South Korea", "Thailand", "South Africa", "Mexico", "USA",
+             "Brazil", "Colombia", "Argentina", "Australia", "France", "UK", "Germany", "Italy"]
+
 np.random.seed(42)
-mse_emo_score         = np.random.uniform(0.01, 0.06, 15)   # stream positions  0-14
-pearson_emo_score     = np.random.uniform(0.85, 0.95, 15)   #                  15-29
-mse_lang_freq         = np.random.uniform(0.01, 0.05, 15)   #                  30-44
-pearson_lang_freq     = np.random.uniform(0.85, 0.95, 15)   #                  45-59
-mse_emo_intensity     = np.random.uniform(0.02, 0.07, 15)   #                  60-74
-pearson_emo_intensity = np.random.uniform(0.83, 0.93, 15)   #                  75-89
-# printed to 5 decimals, rows in the order China, Japan, ..., Italy
+mse_emo_score         = np.random.uniform(0.01, 0.06, 15)   # MSE_Emo_Score, stream positions  0-14
+pearson_emo_score     = np.random.uniform(0.85, 0.95, 15)   # Pearson_Emo_Score,              15-29
+mse_lang_freq         = np.random.uniform(0.01, 0.05, 15)   # MSE_Lang_Freq,                  30-44
+pearson_lang_freq     = np.random.uniform(0.85, 0.95, 15)   # Pearson_Lang_Freq,              45-59
+mse_emo_intensity     = np.random.uniform(0.02, 0.07, 15)   # MSE_Emo_Intensity,              60-74
+pearson_emo_intensity = np.random.uniform(0.83, 0.93, 15)   # Pearson_Emo_Intensity,          75-89
+
+# Table 8, printed to 5 decimals, one row per country in the order above
+print("Country,MSE_Emo_Score,Pearson_Emo_Score,MSE_Lang_Freq,Pearson_Lang_Freq,"
+      "MSE_Emo_Intensity,Pearson_Emo_Intensity")
+for i, country in enumerate(countries):
+    print(f"{country},{mse_emo_score[i]:.5f},{pearson_emo_score[i]:.5f},{mse_lang_freq[i]:.5f},"
+          f"{pearson_lang_freq[i]:.5f},{mse_emo_intensity[i]:.5f},{pearson_emo_intensity[i]:.5f}")
 ```
 
 - **Every cell reproduces**: 90 of 90, each equal to the draw rounded to 5 decimals. The largest
